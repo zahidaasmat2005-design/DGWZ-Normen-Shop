@@ -1,0 +1,574 @@
+
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DGWZ Normen-Shop</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <div class="header-left">
+
+            <button class="menu-button" id="menuButton">
+                ☰
+            </button>
+
+            <a href="index.html" class="logo">
+                <img src="assets/dgwz-logo.png" alt="DGWZ Logo">
+            </a>
+
+        </div>
+
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Normen suchen..."
+            >
+
+            <button id="searchButton">
+                🔎
+            </button>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <button class="header-icon">
+                👤
+            </button>
+
+            <button
+                class="cart-button"
+                onclick="window.location.href='warenkorb.html'">
+
+                🛒
+
+                <span id="cartCount">
+                    0
+                </span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- MENÜ -->
+
+    <aside class="side-menu" id="sideMenu">
+
+        <div class="side-menu-header">
+
+            <h2>Menü</h2>
+
+            <button id="closeMenu">
+                ×
+            </button>
+
+        </div>
+
+
+        <nav class="menu-nav">
+
+            <a
+                href="#products"
+                class="main-menu-link"
+                onclick="filterCategory('all')">
+
+                Alle Normen
+
+            </a>
+
+
+            <div class="menu-dropdown">
+
+                <div class="dropdown-title">
+
+                    Themen
+
+                    <span>›</span>
+
+                </div>
+
+
+                <div class="dropdown-content">
+
+                    <a
+                        href="#products"
+                        onclick="filterCategory('Brandschutz')">
+
+                        Brandschutz
+
+                    </a>
+
+
+                    <a
+                        href="#products"
+                        onclick="filterCategory('Rufanlagen')">
+
+                        Rufanlagen
+
+                    </a>
+
+
+                    <a
+                        href="#products"
+                        onclick="filterCategory('Sicherheit')">
+
+                        Sicherheit
+
+                    </a>
+
+
+                    <a
+                        href="#products"
+                        onclick="filterCategory('Elektrotechnik')">
+
+                        Elektrotechnik
+
+                    </a>
+
+
+                    <a
+                        href="#products"
+                        onclick="filterCategory('Gebäudetechnik')">
+
+                        Gebäudetechnik
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </nav>
+
+    </aside>
+
+
+    <div class="overlay" id="overlay"></div>
+
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="hero-small">
+                DGWZ NORMEN-SHOP
+            </span>
+
+
+            <h1>
+                Normen passend zu unseren
+                Seminarthemen.
+            </h1>
+
+
+            <p>
+                Normen, Richtlinien und Vorschriften
+                passend zu den Fachthemen der DGWZ.
+            </p>
+
+
+            <a
+                href="#products"
+                class="hero-button">
+
+                Normen entdecken
+
+            </a>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- PRODUKTE -->
+
+    <section
+        class="products"
+        id="products">
+
+
+        <div class="section-title">
+
+            <span>
+                DGWZ NORMEN-SHOP
+            </span>
+
+
+            <h2>
+                Normen & Fachinformationen
+            </h2>
+
+
+            <p>
+                Unsere verfügbaren Normen nach Themen.
+            </p>
+
+        </div>
+
+
+
+        <div class="product-grid">
+
+
+            <!-- BRANDSCHUTZ -->
+
+            <article
+                class="product-card"
+                data-category="Brandschutz">
+
+                <a
+                    href="produkt.html"
+                    class="product-link">
+
+                    <div class="product-image">
+                        📘
+                    </div>
+
+
+                    <div class="product-content">
+
+                        <span class="product-category">
+                            BRANDSCHUTZ
+                        </span>
+
+
+                        <h3>
+                            DIN-Norm Brandschutz
+                        </h3>
+
+
+                        <p>
+                            Technische Anforderungen
+                            und Informationen für den
+                            Bereich Brandschutz.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <div class="product-bottom">
+
+                    <strong>
+                        49,00 €
+                    </strong>
+
+
+                    <button
+                        class="add-cart"
+                        onclick="addProductToCart({
+                            id: 1,
+                            name: 'DIN-Norm Brandschutz',
+                            price: 49,
+                            category: 'BRANDSCHUTZ',
+                            icon: '📘'
+                        })">
+
+                        In den Warenkorb
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- RUFANLAGEN -->
+
+            <article
+                class="product-card"
+                data-category="Rufanlagen">
+
+                <a
+                    href="produkt.html"
+                    class="product-link">
+
+                    <div class="product-image">
+                        📕
+                    </div>
+
+
+                    <div class="product-content">
+
+                        <span class="product-category">
+                            RUFANLAGEN
+                        </span>
+
+
+                        <h3>
+                            DIN-Norm Rufanlagen
+                        </h3>
+
+
+                        <p>
+                            Informationen und
+                            Anforderungen für
+                            Rufanlagen.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <div class="product-bottom">
+
+                    <strong>
+                        39,00 €
+                    </strong>
+
+
+                    <button
+                        class="add-cart"
+                        onclick="addProductToCart({
+                            id: 2,
+                            name: 'DIN-Norm Rufanlagen',
+                            price: 39,
+                            category: 'RUFANLAGEN',
+                            icon: '📕'
+                        })">
+
+                        In den Warenkorb
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- ELEKTROTECHNIK -->
+
+            <article
+                class="product-card"
+                data-category="Elektrotechnik">
+
+                <a
+                    href="produkt.html"
+                    class="product-link">
+
+                    <div class="product-image">
+                        📗
+                    </div>
+
+
+                    <div class="product-content">
+
+                        <span class="product-category">
+                            ELEKTROTECHNIK
+                        </span>
+
+
+                        <h3>
+                            DIN-Norm Elektrotechnik
+                        </h3>
+
+
+                        <p>
+                            Wichtige technische
+                            Anforderungen für
+                            elektrotechnische Anlagen.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <div class="product-bottom">
+
+                    <strong>
+                        45,00 €
+                    </strong>
+
+
+                    <button
+                        class="add-cart"
+                        onclick="addProductToCart({
+                            id: 3,
+                            name: 'DIN-Norm Elektrotechnik',
+                            price: 45,
+                            category: 'ELEKTROTECHNIK',
+                            icon: '📗'
+                        })">
+
+                        In den Warenkorb
+
+                    </button>
+
+                </div>
+
+            </article>
+
+
+
+            <!-- SICHERHEIT -->
+
+            <article
+                class="product-card"
+                data-category="Sicherheit">
+
+                <a
+                    href="produkt.html"
+                    class="product-link">
+
+                    <div class="product-image">
+                        📙
+                    </div>
+
+
+                    <div class="product-content">
+
+                        <span class="product-category">
+                            SICHERHEIT
+                        </span>
+
+
+                        <h3>
+                            Sicherheitsbeleuchtung
+                        </h3>
+
+
+                        <p>
+                            Normen und Informationen
+                            zur Sicherheitsbeleuchtung.
+                        </p>
+
+                    </div>
+
+                </a>
+
+
+                <div class="product-bottom">
+
+                    <strong>
+                        42,00 €
+                    </strong>
+
+
+                    <button
+                        class="add-cart"
+                        onclick="addProductToCart({
+                            id: 4,
+                            name: 'Sicherheitsbeleuchtung',
+                            price: 42,
+                            category: 'SICHERHEIT',
+                            icon: '📙'
+                        })">
+
+                        In den Warenkorb
+
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- FOOTER -->
+
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <h3>
+                    DGWZ
+                </h3>
+
+                <p>
+                    Deutsche Gesellschaft für
+                    wirtschaftliche Zusammenarbeit
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Shop
+                </h4>
+
+                <a href="#products">
+                    Normen
+                </a>
+
+                <a href="warenkorb.html">
+                    Warenkorb
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h4>
+                    Informationen
+                </h4>
+
+                <a href="#">
+                    Kontakt
+                </a>
+
+                <a href="#">
+                    Impressum
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 DGWZ – Alle Rechte vorbehalten.
+
+        </div>
+
+    </footer>
+
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="js/script.js"></script>
+    <script src="js/cart.js"></script>
+    <script src="js/search.js"></script>
+
+</body>
+
+</html>
+```

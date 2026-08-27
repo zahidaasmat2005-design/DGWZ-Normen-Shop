@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Produkt – DGWZ Shop</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="header-left">
+
+            <button class="menu-button" id="menuButton">
+                ☰
+            </button>
+
+            <a href="index.html" class="logo">
+                DGWZ
+            </a>
+
+        </div>
+
+
+        <div class="search-container">
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Normen, Produkte oder Artikel suchen..."
+            >
+
+            <button id="searchButton">
+                🔎
+            </button>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <button class="header-icon">
+                👤
+            </button>
+
+            <button class="cart-button">
+                🛒
+                <span id="cartCount">0</span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- SEITENMENÜ -->
+    <aside class="side-menu" id="sideMenu">
+
+        <div class="side-menu-header">
+
+            <h2>Menü</h2>
+
+            <button id="closeMenu">
+                ×
+            </button>
+
+        </div>
+
+        <nav>
+
+            <a href="index.html">
+                Startseite
+            </a>
+
+            <a href="#">
+                Alle Produkte
+            </a>
+
+            <a href="#">
+                Brandschutz
+            </a>
+
+            <a href="#">
+                Rufanlagen
+            </a>
+
+            <a href="#">
+                Sicherheitsbeleuchtung
+            </a>
+
+            <a href="#">
+                Elektrotechnik
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <div class="overlay" id="overlay"></div>
+
+
+    <!-- PRODUKTDETAIL -->
+    <main class="product-detail">
+
+        <!-- BREADCRUMB -->
+        <div class="breadcrumb">
+
+            <a href="index.html">
+                Startseite
+            </a>
+
+            <span>›</span>
+
+            <span>Produkt</span>
+
+        </div>
+
+
+        <div class="product-detail-grid">
+
+            <!-- BILD -->
+            <div class="detail-image">
+
+                <div class="book-icon">
+                    📘
+                </div>
+
+            </div>
+
+
+            <!-- INFORMATIONEN -->
+            <div class="detail-content">
+
+                <span class="product-category">
+                    BRANDSCHUTZ
+                </span>
+
+                <h1>
+                    DIN-Norm Brandschutz
+                </h1>
+
+                <p class="norm-number">
+                    Normnummer: DIN XXXX
+                </p>
+
+
+                <p class="detail-description">
+
+                    Diese Norm enthält wichtige technische
+                    Anforderungen und Informationen für den
+                    Bereich Brandschutz.
+
+                </p>
+
+
+                <div class="detail-info">
+
+                    <div>
+                        <span>Artikelnummer</span>
+                        <strong>DGWZ-1001</strong>
+                    </div>
+
+                    <div>
+                        <span>Format</span>
+                        <strong>Digital</strong>
+                    </div>
+
+                    <div>
+                        <span>Sprache</span>
+                        <strong>Deutsch</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="detail-price">
+
+                    <span>Preis</span>
+
+                    <strong>
+                        49,00 €
+                    </strong>
+
+                </div>
+
+
+                <button
+                    class="detail-cart"
+                    onclick="addToCart()">
+
+                    🛒 In den Warenkorb
+
+                </button>
+
+
+                <p class="tax-info">
+                    Alle Preise verstehen sich inkl. gesetzlicher
+                    Mehrwertsteuer.
+                </p>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- WEITERE INFORMATIONEN -->
+    <section class="product-information">
+
+        <div class="information-inner">
+
+            <span>PRODUKTINFORMATIONEN</span>
+
+            <h2>
+                Details zur Norm
+            </h2>
+
+            <p>
+                Hier können später die vollständige Beschreibung,
+                Anwendungsbereiche, Ausgabestand und weitere
+                Informationen zur jeweiligen Norm angezeigt werden.
+            </p>
+
+
+            <div class="information-grid">
+
+                <div>
+                    <strong>Anwendungsbereich</strong>
+                    <p>
+                        Informationen zum Einsatzbereich
+                        der Norm.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Ausgabe</strong>
+                    <p>
+                        Aktueller Ausgabestand der
+                        jeweiligen Norm.
+                    </p>
+                </div>
+
+                <div>
+                    <strong>Weitere Informationen</strong>
+                    <p>
+                        Zusätzliche technische
+                        Informationen.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-content">
+
+            <div>
+
+                <h3>DGWZ</h3>
+
+                <p>
+                    Deutsche Gesellschaft für
+                    wirtschaftliche Zusammenarbeit
+                </p>
+
+            </div>
+
+
+            <div>
+
+                <h4>Shop</h4>
+
+                <a href="index.html">
+                    Produkte
+                </a>
+
+                <a href="#">
+                    Kategorien
+                </a>
+
+                <a href="#">
+                    Warenkorb
+                </a>
+
+            </div>
+
+
+            <div>
+
+                <h4>Informationen</h4>
+
+                <a href="#">
+                    Über uns
+                </a>
+
+                <a href="#">
+                    Kontakt
+                </a>
+
+                <a href="#">
+                    Impressum
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            © 2026 DGWZ – Alle Rechte vorbehalten.
+
+        </div>
+
+    </footer>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

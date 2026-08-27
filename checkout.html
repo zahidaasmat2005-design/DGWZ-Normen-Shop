@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Checkout – DGWZ Shop</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="header">
+
+    <div class="header-left">
+
+        <button class="menu-button" id="menuButton">
+            ☰
+        </button>
+
+        <a href="index.html" class="logo">
+            DGWZ
+        </a>
+
+    </div>
+
+    <div class="search-container">
+
+        <input
+            type="text"
+            placeholder="Normen, Produkte oder Artikel suchen..."
+        >
+
+        <button>
+            🔎
+        </button>
+
+    </div>
+
+    <div class="header-right">
+
+        <button class="header-icon">
+            👤
+        </button>
+
+        <button
+            class="cart-button"
+            onclick="window.location.href='warenkorb.html'">
+
+            🛒
+            <span id="cartCount">0</span>
+
+        </button>
+
+    </div>
+
+</header>
+
+
+<main class="checkout-page">
+
+    <div class="checkout-title">
+
+        <span>DGWZ SHOP</span>
+
+        <h1>
+            Zur Kasse
+        </h1>
+
+    </div>
+
+
+    <div class="checkout-layout">
+
+
+        <!-- FORMULAR -->
+
+        <section class="checkout-form">
+
+            <h2>
+                Ihre Daten
+            </h2>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        Vorname
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="Vorname">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Nachname
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="Nachname">
+
+                </div>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    E-Mail-Adresse
+                </label>
+
+                <input
+                    type="email"
+                    placeholder="name@beispiel.de">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Unternehmen
+                </label>
+
+                <input
+                    type="text"
+                    placeholder="Unternehmen">
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label>
+                    Straße und Hausnummer
+                </label>
+
+                <input
+                    type="text"
+                    placeholder="Straße und Hausnummer">
+
+            </div>
+
+
+            <div class="form-row">
+
+                <div class="form-group">
+
+                    <label>
+                        PLZ
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="PLZ">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label>
+                        Ort
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="Ort">
+
+                </div>
+
+            </div>
+
+
+            <h2 class="payment-title">
+                Zahlungsart
+            </h2>
+
+
+            <label class="payment-option">
+
+                <input
+                    type="radio"
+                    name="payment"
+                    checked>
+
+                <span>
+                    Rechnung
+                </span>
+
+            </label>
+
+
+            <label class="payment-option">
+
+                <input
+                    type="radio"
+                    name="payment">
+
+                <span>
+                    PayPal
+                </span>
+
+            </label>
+
+
+            <button
+                class="place-order"
+                onclick="placeOrder()">
+
+                Bestellung abschließen
+
+            </button>
+
+        </section>
+
+
+        <!-- BESTELLÜBERSICHT -->
+
+        <aside class="order-summary">
+
+            <h2>
+                Ihre Bestellung
+            </h2>
+
+
+            <div id="checkoutProducts">
+            </div>
+
+
+            <div class="summary-line">
+            </div>
+
+
+            <div class="summary-total">
+
+                <span>
+                    Gesamt
+                </span>
+
+                <strong id="checkoutTotal">
+                    0,00 €
+                </strong>
+
+            </div>
+
+        </aside>
+
+    </div>
+
+</main>
+
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div>
+
+            <h3>
+                DGWZ
+            </h3>
+
+            <p>
+                Deutsche Gesellschaft für
+                wirtschaftliche Zusammenarbeit
+            </p>
+
+        </div>
+
+
+        <div>
+
+            <h4>
+                Shop
+            </h4>
+
+            <a href="index.html">
+                Produkte
+            </a>
+
+            <a href="warenkorb.html">
+                Warenkorb
+            </a>
+
+        </div>
+
+
+        <div>
+
+            <h4>
+                Informationen
+            </h4>
+
+            <a href="#">
+                Kontakt
+            </a>
+
+            <a href="#">
+                Impressum
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer-bottom">
+
+        © 2026 DGWZ – Alle Rechte vorbehalten.
+
+    </div>
+
+</footer>
+
+
+<script src="js/script.js"></script>
+<script src="js/cart.js"></script>
+
+<script>
+
+function showCheckout() {
+
+    const cart =
+        JSON.parse(
+            localStorage.getItem("dgwzCart")
+        ) || [];
+
+    const container =
+        document.getElementById(
+            "checkoutProducts"
+        );
+
+    const totalElement =
+        document.getElementById(
+            "checkoutTotal"
+        );
+
+    let total = 0;
+
+
+    container.innerHTML =
+        cart.map(product => {
+
+            const productTotal =
+                product.price *
+                product.quantity;
+
+            total += productTotal;
+
+            return `
+                <div class="checkout-product">
+
+                    <div>
+                        <strong>
+                            ${product.name}
+                        </strong>
+
+                        <span>
+                            ${product.quantity} ×
+                            ${product.price
+                                .toFixed(2)
+                                .replace(".", ",")} €
+                        </span>
+                    </div>
+
+                    <strong>
+                        ${productTotal
+                            .toFixed(2)
+                            .replace(".", ",")} €
+                    </strong>
+
+                </div>
+            `;
+
+        }).join("");
+
+
+    totalElement.textContent =
+        total.toFixed(2)
+            .replace(".", ",") + " €";
+}
+
+
+function placeOrder() {
+
+    alert(
+        "Vielen Dank! Ihre Bestellung wurde aufgenommen."
+    );
+
+}
+
+
+showCheckout();
+
+</script>
+
+</body>
+</html>
